@@ -186,6 +186,21 @@ const ENTRIES: readonly ActivityItem[] = [
   },
   {
     kind: 'posts',
+    on: '2026-11-08',
+    badge: 'POST',
+    source: 'LinkedIn · CoRL 2026',
+    title: 'Presenting RL²-VLA at two CoRL 2026 workshops',
+    quote:
+      'Krishna landed in Austin to present RL²-VLA on 12 Nov at two workshops: Compositional Generalization for Real-World Robot Learning, and Pretrain to Adapt.',
+    resources: [
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7525604246449307648/' },
+      { label: 'website', href: 'https://rl2-vla.github.io/' },
+    ],
+    image: '/uploads/news/CoRL26/corl26-1.webp',
+    thumbnailAlt: 'Shailesh and Krishna on either side of the RL²-VLA poster at CoRL 2026',
+  },
+  {
+    kind: 'posts',
     on: '2026-01',
     badge: 'TALK',
     source: 'DSSG · Google Developers Space',

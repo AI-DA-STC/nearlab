@@ -26,7 +26,8 @@ export interface NewsItem {
   readonly until?: string;
   /** The headline, in the rail and on the item's page. */
   readonly title: string;
-  /** The write-up on the item's page. */
+  /** The write-up on the item's page. A blank line (`\n\n`) starts a new
+   *  paragraph. */
   readonly description: string;
   /** The page's gallery, in display order. */
   readonly images: readonly NewsImage[];
@@ -81,6 +82,50 @@ function withImages({ folder, images, ...item }: NewsEntry): NewsItem {
 }
 
 const ITEMS: readonly NewsEntry[] = [
+  {
+    slug: 'lorong-ai-visit',
+    on: '2026-11-26',
+    title: 'Lorong AI visited NEAR Lab',
+    description:
+      'A group from Lorong AI visited NEAR Lab on 26 November. Lab members presented three projects.\n\n' +
+      "Strike vs Guard is a collaborative research programme on decentralised multi-drone autonomy. The team showed two Starling 2 Max drones flying CMU's head-on figure-eight in the Singapore lab at 2 m/s, with nobody on the sticks and the safety filter easing them apart at each meeting. They also showed the first gamepad flights on a real Starling in Singapore: the fence braked a hand-flown drone at the wall, and the safety filter held it 1.76 m from a hovering one.\n\n" +
+      'The ground robot team presented centralised orchestration of a mixed fleet of robots that search for and find objects.\n\n' +
+      'MOSAIC-DUO (Modular Skills for Adaptive Interpretable Manipulation Control with Dual-Camera Unified Observation) is a modular pick-and-place pipeline that turns a task prompt into smooth motion around obstacles. It runs in three stages. Perception uses GraspMolmo, SAM2 and 3D obstacle boxes from two cameras. Planning uses a grasp generator and MoveIt Task Constructor. Control slows the trajectories and limits the gripper force.',
+    folder: 'LorongAI',
+    links: [{ label: 'Strike vs Guard', href: 'https://strike-vs-guard.github.io/Strike-Versus-Guard/partners/st/' }],
+  },
+  {
+    slug: 'corl-2026-austin',
+    on: '2026-11-09',
+    until: '2026-11-12',
+    title: 'RL²-VLA at two CoRL 2026 workshops, Austin',
+    description:
+      'Krishna presented the RL²-VLA workshop paper at CoRL 2026 in Austin with co-author Shailesh from NUS. RL²-VLA (Adaptive RL Latent Compositional Steering with Test-Time Scaling for Vision-Language-Action Models) was shown at two workshops on 12 November: Compositional Generalization for Real-World Robot Learning in the morning, and Pretrain to Adapt in the afternoon.',
+    images: [
+      {
+        src: '/uploads/news/CoRL26/corl26-1.webp',
+        alt: 'Shailesh and Krishna on either side of the RL²-VLA poster at CoRL 2026',
+        width: 1600,
+        height: 1200,
+      },
+      {
+        src: '/uploads/news/CoRL26/corl26-2.webp',
+        alt: 'Krishna standing beside the RL²-VLA poster',
+        width: 1200,
+        height: 1600,
+      },
+      {
+        src: '/uploads/news/CoRL26/corl26-3.webp',
+        alt: 'Krishna pointing at the poster while explaining RL²-VLA to a visitor',
+        width: 900,
+        height: 1600,
+      },
+    ],
+    links: [
+      { label: 'Project page', href: 'https://rl2-vla.github.io/' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7525604246449307648/' },
+    ],
+  },
   {
     slug: 'two-starlings-singapore',
     on: '2026-11-11',
