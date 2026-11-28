@@ -15,6 +15,23 @@ export interface NewsImage {
   readonly height: number;
 }
 
+/** One piece of work shown during a visit or event, listed point by point
+ *  under the write-up. */
+export interface NewsProject {
+  readonly name: string;
+  /** One line on what the project is. */
+  readonly summary: string;
+  /** The project's page. Leave out until the page exists; the item's page
+   *  then says the page is coming. */
+  readonly href?: string;
+  /** Who led the presentation. */
+  readonly ledBy: string;
+  /** Who supported it. */
+  readonly supportedBy?: readonly string[];
+  /** What was shown, one point each. */
+  readonly points?: readonly string[];
+}
+
 export interface NewsItem {
   /** URL segment, and the item's stable identity. */
   readonly slug: string;
@@ -29,6 +46,8 @@ export interface NewsItem {
   /** The write-up on the item's page. A blank line (`\n\n`) starts a new
    *  paragraph. */
   readonly description: string;
+  /** Projects presented, shown as a list under the write-up. */
+  readonly projects?: readonly NewsProject[];
   /** The page's gallery, in display order. */
   readonly images: readonly NewsImage[];
   /** Coverage elsewhere — the event page, press, posts. */
@@ -86,13 +105,38 @@ const ITEMS: readonly NewsEntry[] = [
     slug: 'lorong-ai-visit',
     on: '2026-11-26',
     title: 'Lorong AI visited NEAR Lab',
-    description:
-      'A group from Lorong AI visited NEAR Lab on 26 November. Lab members presented three projects.\n\n' +
-      "Strike vs Guard is a collaborative research programme on decentralised multi-drone autonomy. The team showed two Starling 2 Max drones flying CMU's head-on figure-eight in the Singapore lab at 2 m/s, with nobody on the sticks and the safety filter easing them apart at each meeting. They also showed the first gamepad flights on a real Starling in Singapore: the fence braked a hand-flown drone at the wall, and the safety filter held it 1.76 m from a hovering one.\n\n" +
-      'The ground robot team presented centralised orchestration of a mixed fleet of robots that search for and find objects.\n\n' +
-      'MOSAIC-DUO (Modular Skills for Adaptive Interpretable Manipulation Control with Dual-Camera Unified Observation) is a modular pick-and-place pipeline that turns a task prompt into smooth motion around obstacles. It runs in three stages. Perception uses GraspMolmo, SAM2 and 3D obstacle boxes from two cameras. Planning uses a grasp generator and MoveIt Task Constructor. Control slows the trajectories and limits the gripper force.',
+    description: 'A group from Lorong AI visited NEAR Lab on 26 November. Lab members presented three projects.',
+    projects: [
+      {
+        name: 'Strike vs Guard',
+        summary: 'A collaborative research project on decentralised multi-drone autonomy.',
+        href: 'https://strike-vs-guard.github.io/',
+        ledBy: 'Jeremy',
+        supportedBy: ['Nathan', 'William', 'Jiaying'],
+        points: [
+          "Two Starlings fly CMU's figure-eight in Singapore: two Starling 2 Max drones flew CMU's head-on figure-eight in the Singapore lab at 2 m/s, with nobody on the sticks and the safety filter easing them apart at each meeting.",
+          'A hand-flown Starling meets the safety filter: in the first gamepad flights on a real Starling in Singapore, the fence braked a hand-flown drone at the wall, and the safety filter held it 1.76 m from a hovering one.',
+        ],
+      },
+      {
+        name: 'Ground robot autonomy',
+        summary: 'Centralised orchestration of a mixed team of robots that search for and find objects.',
+        ledBy: 'Krishna',
+      },
+      {
+        name: 'MOSAIC-DUO',
+        summary:
+          'Modular Skills for Adaptive Interpretable Manipulation Control with Dual-Camera Unified Observation: a modular pick-and-place pipeline that turns a task prompt into smooth motion around obstacles.',
+        ledBy: 'Li Yun',
+        supportedBy: ['Krishna'],
+        points: [
+          'Perception: GraspMolmo, SAM2, and 3D obstacle boxes from two cameras.',
+          'Planning: a grasp generator and MoveIt Task Constructor.',
+          'Control: slowed trajectories and a gripper force limit.',
+        ],
+      },
+    ],
     folder: 'LorongAI',
-    links: [{ label: 'Strike vs Guard', href: 'https://strike-vs-guard.github.io/Strike-Versus-Guard/partners/st/' }],
   },
   {
     slug: 'corl-2026-austin',

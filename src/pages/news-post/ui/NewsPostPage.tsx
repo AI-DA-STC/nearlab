@@ -4,6 +4,7 @@ import { ROUTES } from '@/shared/config';
 import { useDocumentMeta } from '@/shared/lib';
 import { newsBySlug, newsDateLabel } from '@/entities/news-item';
 import { NewsGallery } from './NewsGallery';
+import { NewsProjects } from './NewsProjects';
 import styles from './NewsPostPage.module.css';
 
 /**
@@ -43,6 +44,7 @@ export function NewsPostPage() {
             {paragraph}
           </p>
         ))}
+        {item.projects && <NewsProjects projects={item.projects} />}
         {item.links && <ChipRow items={item.links} className={styles.links} />}
       </Container>
 
