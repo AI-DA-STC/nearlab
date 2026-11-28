@@ -8,8 +8,11 @@ import { NEWS } from '@/entities/news-item';
 import { HeroSection } from './HeroSection';
 import { FeaturedCarousel } from './FeaturedCarousel';
 import { ActivityFeed } from './ActivityFeed';
-import { ACTIVITY_ANCHOR_ID, LatestRail } from './LatestRail';
+import { LatestRail } from './LatestRail';
 import styles from './HomePage.module.css';
+
+/** The feed heading's id, so the section can be linked to directly. */
+const ACTIVITY_ANCHOR_ID = 'lab-activity';
 
 export function HomePage() {
   const { feedFilter } = useParams();

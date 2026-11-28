@@ -5,6 +5,7 @@ export const ROUTES = {
   themes: '/themes',
   papers: '/papers',
   blogs: '/blogs',
+  news: '/news',
   people: '/people',
   contact: '/contact',
 } as const;
@@ -20,8 +21,8 @@ export function testimonialPath(slug: string): string {
   return `/testimonials/${slug}`;
 }
 
-/** A news item's page. The home page's Latest rail links to it, the router
- *  matches it. There is no news index; the rail is the listing. */
+/** A news item's page. The home page's Latest rail and the news listing
+ *  (`ROUTES.news`) link to it, the router matches it. */
 export function newsPostPath(slug: string): string {
   return `/news/${slug}`;
 }

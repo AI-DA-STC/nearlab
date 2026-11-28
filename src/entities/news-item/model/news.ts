@@ -15,6 +15,23 @@ export interface NewsImage {
   readonly height: number;
 }
 
+/** One piece of work shown during a visit or event, listed point by point
+ *  under the write-up. */
+export interface NewsProject {
+  readonly name: string;
+  /** One line on what the project is. */
+  readonly summary: string;
+  /** The project's page. Leave out until the page exists; the item's page
+   *  then says the page is coming. */
+  readonly href?: string;
+  /** Who led the presentation. */
+  readonly ledBy: string;
+  /** Who supported it. */
+  readonly supportedBy?: readonly string[];
+  /** What was shown, one point each. */
+  readonly points?: readonly string[];
+}
+
 export interface NewsItem {
   /** URL segment, and the item's stable identity. */
   readonly slug: string;
@@ -26,8 +43,11 @@ export interface NewsItem {
   readonly until?: string;
   /** The headline, in the rail and on the item's page. */
   readonly title: string;
-  /** The write-up on the item's page. */
+  /** The write-up on the item's page. A blank line (`\n\n`) starts a new
+   *  paragraph. */
   readonly description: string;
+  /** Projects presented, shown as a list under the write-up. */
+  readonly projects?: readonly NewsProject[];
   /** The page's gallery, in display order. */
   readonly images: readonly NewsImage[];
   /** Coverage elsewhere — the event page, press, posts. */
@@ -80,7 +100,91 @@ function withImages({ folder, images, ...item }: NewsEntry): NewsItem {
   };
 }
 
+/** Projects lab members present at more than one visit, written once so
+ *  every visit's page says the same thing. */
+const STRIKE_VS_GUARD: NewsProject = {
+  name: 'Strike vs Guard',
+  summary: 'A collaborative research project on decentralised multi-drone autonomy.',
+  href: 'https://strike-vs-guard.github.io/',
+  ledBy: 'Jeremy',
+  supportedBy: ['Nathan', 'William', 'Jiaying'],
+  points: [
+    "Two Starlings fly CMU's figure-eight in Singapore: two Starling 2 Max drones flew CMU's head-on figure-eight in the Singapore lab at 2 m/s, with nobody on the sticks and the safety filter easing them apart at each meeting.",
+    'A hand-flown Starling meets the safety filter: in the first gamepad flights on a real Starling in Singapore, the fence braked a hand-flown drone at the wall, and the safety filter held it 1.76 m from a hovering one.',
+  ],
+};
+
+const GROUND_ROBOT_AUTONOMY: NewsProject = {
+  name: 'Ground robot autonomy',
+  summary: 'Centralised orchestration of a mixed team of robots that search for and find objects.',
+  ledBy: 'Krishna',
+};
+
 const ITEMS: readonly NewsEntry[] = [
+  {
+    slug: 'cag-visit',
+    on: '2026-11-27',
+    title: 'Changi Airport Group visited NEAR Lab',
+    description:
+      'A group from Changi Airport Group (CAG) visited NEAR Lab on 27 November, along with Ian from RSB, ST Engineering Land Systems. Lab members presented two projects.',
+    projects: [STRIKE_VS_GUARD, GROUND_ROBOT_AUTONOMY],
+    folder: 'CAG_visit',
+  },
+  {
+    slug: 'lorong-ai-visit',
+    on: '2026-11-26',
+    title: 'Lorong AI visited NEAR Lab',
+    description: 'A group from Lorong AI visited NEAR Lab on 26 November. Lab members presented three projects.',
+    projects: [
+      STRIKE_VS_GUARD,
+      GROUND_ROBOT_AUTONOMY,
+      {
+        name: 'MOSAIC-DUO',
+        summary:
+          'Modular Skills for Adaptive Interpretable Manipulation Control with Dual-Camera Unified Observation: a modular pick-and-place pipeline that turns a task prompt into smooth motion around obstacles.',
+        ledBy: 'Li Yun',
+        supportedBy: ['Krishna'],
+        points: [
+          'Perception: GraspMolmo, SAM2, and 3D obstacle boxes from two cameras.',
+          'Planning: a grasp generator and MoveIt Task Constructor.',
+          'Control: slowed trajectories and a gripper force limit.',
+        ],
+      },
+    ],
+    folder: 'LorongAI',
+  },
+  {
+    slug: 'corl-2026-austin',
+    on: '2026-11-09',
+    until: '2026-11-12',
+    title: 'RL²-VLA at two CoRL 2026 workshops, Austin',
+    description:
+      'Krishna presented the RL²-VLA workshop paper at CoRL 2026 in Austin with co-author Shailesh from NUS. RL²-VLA (Adaptive RL Latent Compositional Steering with Test-Time Scaling for Vision-Language-Action Models) was shown at two workshops on 12 November: Compositional Generalization for Real-World Robot Learning in the morning, and Pretrain to Adapt in the afternoon.',
+    images: [
+      {
+        src: '/uploads/news/CoRL26/corl26-1.webp',
+        alt: 'Shailesh and Krishna on either side of the RL²-VLA poster at CoRL 2026',
+        width: 1600,
+        height: 1200,
+      },
+      {
+        src: '/uploads/news/CoRL26/corl26-2.webp',
+        alt: 'Krishna standing beside the RL²-VLA poster',
+        width: 1200,
+        height: 1600,
+      },
+      {
+        src: '/uploads/news/CoRL26/corl26-3.webp',
+        alt: 'Krishna pointing at the poster while explaining RL²-VLA to a visitor',
+        width: 900,
+        height: 1600,
+      },
+    ],
+    links: [
+      { label: 'Project page', href: 'https://rl2-vla.github.io/' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7525604246449307648/' },
+    ],
+  },
   {
     slug: 'two-starlings-singapore',
     on: '2026-11-11',

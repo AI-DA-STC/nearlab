@@ -1,26 +1,20 @@
-import { useId, type MouseEvent } from 'react';
+import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/shared/ui';
-import { newsPostPath } from '@/shared/config';
-import { scrollToAnchor } from '@/shared/lib';
+import { ROUTES, newsPostPath } from '@/shared/config';
 import { NEWS, isRecentNews } from '@/entities/news-item';
 import { formatActivityDate } from '../model/activity';
 import styles from './LatestRail.module.css';
 
-/** Where "All updates" lands: the full activity feed on this page. */
-export const ACTIVITY_ANCHOR_ID = 'lab-activity';
-const ACTIVITY_ANCHOR = `#${ACTIVITY_ANCHOR_ID}`;
+/** The rail is sticky, so it shows only the newest few; "All updates" opens
+ *  the full list on its own page. */
+const RAIL_LIMIT = 5;
 
 export function LatestRail() {
   const headingId = useId();
 
   // The rail is pure signal; an empty one is just a stray heading.
   if (NEWS.length === 0) return null;
-
-  // The hash router would read the fragment as a route, so scroll by hand.
-  const handleAllUpdates = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (scrollToAnchor(ACTIVITY_ANCHOR)) event.preventDefault();
-  };
 
   return (
     <Reveal as="aside" delay={110} aria-labelledby={headingId}>
@@ -29,7 +23,7 @@ export function LatestRail() {
           Latest
         </h2>
         <ul className={styles.list}>
-          {NEWS.map((item) => (
+          {NEWS.slice(0, RAIL_LIMIT).map((item) => (
             <li key={item.slug} className={styles.item}>
               <div className={styles.meta}>
                 <span className={styles.date}>{formatActivityDate(item.on)}</span>
@@ -47,9 +41,9 @@ export function LatestRail() {
             </li>
           ))}
         </ul>
-        <a href={ACTIVITY_ANCHOR} onClick={handleAllUpdates} className={styles.all}>
+        <Link to={ROUTES.news} className={styles.all}>
           All updates →
-        </a>
+        </Link>
       </div>
     </Reveal>
   );

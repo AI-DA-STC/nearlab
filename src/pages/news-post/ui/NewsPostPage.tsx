@@ -4,6 +4,7 @@ import { ROUTES } from '@/shared/config';
 import { useDocumentMeta } from '@/shared/lib';
 import { newsBySlug, newsDateLabel } from '@/entities/news-item';
 import { NewsGallery } from './NewsGallery';
+import { NewsProjects } from './NewsProjects';
 import styles from './NewsPostPage.module.css';
 
 /**
@@ -30,15 +31,20 @@ export function NewsPostPage() {
   return (
     <>
       <Container as="header" className={styles.masthead}>
-        <Link to={ROUTES.home} className={styles.back}>
-          ← Home
+        <Link to={ROUTES.news} className={styles.back}>
+          ← All news
         </Link>
         <Eyebrow className={styles.eyebrow}>
           <Badge>News</Badge>
           <span>{newsDateLabel(item)}</span>
         </Eyebrow>
         <h1 className={styles.title}>{item.title}</h1>
-        <p className={styles.description}>{item.description}</p>
+        {item.description.split('\n\n').map((paragraph) => (
+          <p key={paragraph} className={styles.description}>
+            {paragraph}
+          </p>
+        ))}
+        {item.projects && <NewsProjects projects={item.projects} />}
         {item.links && <ChipRow items={item.links} className={styles.links} />}
       </Container>
 
