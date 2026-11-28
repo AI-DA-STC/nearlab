@@ -100,29 +100,44 @@ function withImages({ folder, images, ...item }: NewsEntry): NewsItem {
   };
 }
 
+/** Projects lab members present at more than one visit, written once so
+ *  every visit's page says the same thing. */
+const STRIKE_VS_GUARD: NewsProject = {
+  name: 'Strike vs Guard',
+  summary: 'A collaborative research project on decentralised multi-drone autonomy.',
+  href: 'https://strike-vs-guard.github.io/',
+  ledBy: 'Jeremy',
+  supportedBy: ['Nathan', 'William', 'Jiaying'],
+  points: [
+    "Two Starlings fly CMU's figure-eight in Singapore: two Starling 2 Max drones flew CMU's head-on figure-eight in the Singapore lab at 2 m/s, with nobody on the sticks and the safety filter easing them apart at each meeting.",
+    'A hand-flown Starling meets the safety filter: in the first gamepad flights on a real Starling in Singapore, the fence braked a hand-flown drone at the wall, and the safety filter held it 1.76 m from a hovering one.',
+  ],
+};
+
+const GROUND_ROBOT_AUTONOMY: NewsProject = {
+  name: 'Ground robot autonomy',
+  summary: 'Centralised orchestration of a mixed team of robots that search for and find objects.',
+  ledBy: 'Krishna',
+};
+
 const ITEMS: readonly NewsEntry[] = [
+  {
+    slug: 'cag-visit',
+    on: '2026-11-27',
+    title: 'Changi Airport Group visited NEAR Lab',
+    description:
+      'A group from Changi Airport Group (CAG) visited NEAR Lab on 27 November, along with Ian from RSB, ST Engineering Land Systems. Lab members presented two projects.',
+    projects: [STRIKE_VS_GUARD, GROUND_ROBOT_AUTONOMY],
+    folder: 'CAG_visit',
+  },
   {
     slug: 'lorong-ai-visit',
     on: '2026-11-26',
     title: 'Lorong AI visited NEAR Lab',
     description: 'A group from Lorong AI visited NEAR Lab on 26 November. Lab members presented three projects.',
     projects: [
-      {
-        name: 'Strike vs Guard',
-        summary: 'A collaborative research project on decentralised multi-drone autonomy.',
-        href: 'https://strike-vs-guard.github.io/',
-        ledBy: 'Jeremy',
-        supportedBy: ['Nathan', 'William', 'Jiaying'],
-        points: [
-          "Two Starlings fly CMU's figure-eight in Singapore: two Starling 2 Max drones flew CMU's head-on figure-eight in the Singapore lab at 2 m/s, with nobody on the sticks and the safety filter easing them apart at each meeting.",
-          'A hand-flown Starling meets the safety filter: in the first gamepad flights on a real Starling in Singapore, the fence braked a hand-flown drone at the wall, and the safety filter held it 1.76 m from a hovering one.',
-        ],
-      },
-      {
-        name: 'Ground robot autonomy',
-        summary: 'Centralised orchestration of a mixed team of robots that search for and find objects.',
-        ledBy: 'Krishna',
-      },
+      STRIKE_VS_GUARD,
+      GROUND_ROBOT_AUTONOMY,
       {
         name: 'MOSAIC-DUO',
         summary:
