@@ -3,3 +3,9 @@ dist
 *.local
 .DS_Store
 *.tsbuildinfo
+
+# Original photos kept locally; the site shows the .webp copies beside them.
+public/uploads/news/CAG_visit/*.[jJ][pP][gG]
+public/uploads/news/CoRL26/*.[jJ][pP][gG]
+public/uploads/news/CoRL26/*.[hH][eE][iI][cC]
+public/uploads/news/LorongAI/*.[jJ][pP][gG]
